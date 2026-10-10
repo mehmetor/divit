@@ -118,7 +118,7 @@ DOI bir kayda gidiyor ama başlık ve yazar birlikte tutmuyorsa: `farklı`, notu
 ## Kanıt dosyası
 
 `.divit/dogrulama/<YYYY-AA-GG>-<metin dosyasının adı>.md`. Aynı gün ikinci kez
-yazılacaksa sonuna `-2`, `-3` ekle. Biçim (tablo başlığını değiştirme):
+yazılacaksa sonuna `-s2`, `-s3` ekle. Biçim (tablo başlığını değiştirme):
 
 ```markdown
 # Kaynak doğrulama kanıtı — <metin> · <tarih>

@@ -60,7 +60,7 @@ rol dosyasına göre: yazara "kitabınız", "okur", "yayınevi"; akademik kelime
 
 Yer: metin bir kitaba aitse `kitaplar/<kitap-adi>/ceviri/<ad>-ceviri-<YYYY-AA-GG>.md`;
 değilse `yazilar/<ad>-ceviri-<YYYY-AA-GG>.md`. Aynı adlı dosya varsa sonuna
-`-2` ekle; var olanın üstüne yazma. Kitap klasörü yoksa önce `kurallar`'daki
+`-s2` ekle (sonra `-s3`); var olanın üstüne yazma. Kitap klasörü yoksa önce `kurallar`'daki
 betikle `ac <kitap-adi>`. Biçim:
 
 ```

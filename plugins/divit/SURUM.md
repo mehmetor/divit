@@ -7,6 +7,9 @@ Başlığın sonuna ` · kurulum gerekir` eklenirse Divit hocaya kurulum
 komutunu yeniden çalıştırmayı önerir (klasör ayarları, kılavuz ya da
 araçlar değiştiğinde).
 
+## Sıradaki
+- Herkes: Aynı gün aynı adla ikinci bir dosya (takvim, çeviri, Overleaf paketi, kitap bölümü, kaynak denetimi) gerektiğinde ad artık her yerde aynı biçimde sürüm eki alır: `-s2`, `-s3`.
+
 ## 1.9.0 · 2026-10-09 · kurulum gerekir
 - Herkes: Aynı gün aynı konuda ikinci bir taslak (dilekçe, mektup) istediğinizde eskisinin üstüne yazmam; yenisi yanına gelir, sizin düzelttiğiniz hâl durur. "Şunu düzelt" derseniz yine aynı dosyada çalışırım.
 - Herkes: Haftalık geri bildirim ve aylık bakım önerileri artık ilk işiniz bitince gelir; bir sohbette en çok bir tane.
