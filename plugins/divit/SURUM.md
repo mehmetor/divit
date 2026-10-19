@@ -9,6 +9,11 @@ araçlar değiştiğinde).
 
 ## Sıradaki
 - Herkes: Aynı gün aynı adla ikinci bir dosya (takvim, çeviri, Overleaf paketi, kitap bölümü, kaynak denetimi) gerektiğinde ad artık her yerde aynı biçimde sürüm eki alır: `-s2`, `-s3`.
+- Herkes: Türkçe PowerPoint'te kaydedilmiş sunum şablonunuzu artık tanırım; başlık, içerik, bölüm ve iki sütunlu slaytlar şablonunuzun düzeniyle çıkar. Şablonunuzu daha önce verdiyseniz bir kez daha verin, bu kez tam alırım.
+- Herkes: Şablonunuzdaki resim her slayta ayrı ayrı konmuşsa bunu size söylerim ve resmi şablonun kendisine nasıl taşıyacağınızı adım adım anlatırım.
+- Herkes: Sunumda iki resmi yan yana koyduğunuzda ikisi de görünür; resimler artık üst üste binmez, başlıksız slayta da düşmez.
+- Herkes: Hazırladığım PowerPoint dosyasını PowerPoint'in beklediği biçime getirdim. Resimli slaytlarda çalışırken dosyanın kapanmasına yol açabilecek bir kusur giderildi; bazı şablonlarda açılışta çıkan "onarılsın mı" sorusu da artık gelmez. Sunumu OneDrive dışındaki bir klasörde tutmanızı ve sık sık kaydetmenizi de öneririm.
+- Herkes: Doğrulanması gereken bilgiye koyduğum işaret artık slaytta görünmez; konuşmacı notuna yazılır, sunum bitince hangi slaytlarda olduğunu size ayrıca söylerim.
 
 ## 1.9.0 · 2026-10-09 · kurulum gerekir
 - Herkes: Aynı gün aynı konuda ikinci bir taslak (dilekçe, mektup) istediğinizde eskisinin üstüne yazmam; yenisi yanına gelir, sizin düzelttiğiniz hâl durur. "Şunu düzelt" derseniz yine aynı dosyada çalışırım.
