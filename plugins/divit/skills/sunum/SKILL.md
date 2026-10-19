@@ -17,6 +17,8 @@ program kurulmaz.
    kullanma**, bir şey kurma. Bu skill yeter.
 2. **İçerik uydurma.** Slayttaki her madde, sayı ve alıntı kullanıcının metninden
    ya da söylediğinden gelir; kaynaktaki sayıyı aynen al. `[DOĞRULA]` yalnız kaynakta olmayan bilgi için; kaynaklar kurallardaki gibi.
+   **`[DOĞRULA]` ve benzeri işaretler (`[KAYNAK?]`, `[?]`) slayta yazılmaz**:
+   salonda görünür. İşaret o slaytın `::: notes` bloğuna gider (aşağıda).
 3. **Tasarım vaadi verme.** "Sade bir sunum; renk ve yerleşimi kendi şablonunuz
    verir." Görsel, grafik, animasyon üretme. Hazır şekil varsa (ör. `sekil`
    skill'inin `.svg`'si) `![Başlık](yol)` ile konur; grafik isterse `sekil`.
@@ -59,13 +61,26 @@ program kurulmaz.
    - Madde
 
    ::: notes
+   [DOĞRULA] <neyin doğrulanacağı, hangi madde>
    Konuşmacı notu (yalnız kullanıcı "notları da yaz" derse).
    :::
    ```
-   Her `#` başlığı bir slayttır. Tablo markdown tablosu olarak girer (gerçek
-   PowerPoint tablosu olur). İki sütun gerekirse:
+   Her `#` başlığı bir slayttır; **her slaytın başlığı olur**, başlıksız slayt
+   yazma. Tablo markdown tablosu olarak girer (gerçek PowerPoint tablosu olur).
+   İki sütun gerekirse:
    `:::::: columns` / `::: column` … `:::` / `::: column` … `:::` / `::::::`.
-   Başlıktaki çift tırnağı `\"` yaz.
+   Başlıktaki çift tırnağı `\"` yaz. İşaretli bir bilgi varsa `::: notes`
+   bloğu kullanıcı istemese de yazılır, içinde yalnız işaret satırı olur.
+   **Görsel kuralları** (pandoc'ta denendi; uyulmazsa görsel kaybolur):
+   - Görsel kendi paragrafındadır: `![Başlık](yol)` önünde ve arkasında boş
+     satır. Madde içindeki görsel hiç çıkmaz; aynı satırdaki ikinci görsel
+     başlıksız yeni bir slayta düşer.
+   - Slayt başına en çok bir görsel. Aynı slayta ya da aynı sütuna konan
+     ikinci görsel birincinin tam üstüne biner.
+   - İki görsel gerekiyorsa iki sütun, her sütunda tek görsel (isterse önünde
+     bir satır yazı). Daha çoksa her biri ya da her ikisi ayrı slayt.
+   - Yazı ve görsel aynı slaytta: önce yazı (en çok 3 kısa madde), sonra
+     görsel. Görsel önce gelirse yazı üstüne biner.
 4. **PowerPoint.** Şablon var mı, Glob ile `.divit/profil/sunum-sablonu.pptx`'e bak.
    - Mac, şablonlu: `~/.divit/araclar/pandoc "cikti/<ad>-sunum-<tarih>.md" --reference-doc ".divit/profil/sunum-sablonu.pptx" -o "cikti/<ad>-sunum-<tarih>.pptx"`
    - Windows, şablonlu: `& "<pandoc>" "cikti/<ad>-sunum-<tarih>.md" --reference-doc ".divit/profil/sunum-sablonu.pptx" -o "cikti/<ad>-sunum-<tarih>.pptx"`
@@ -78,20 +93,13 @@ program kurulmaz.
 Kullanıcı "şablonum bu", "kurumun şablonu" deyip bir `.pptx` verirse (`.potx` ise "PowerPoint'te açıp .pptx olarak kaydeder misiniz?"),
 ya da ilk sunumdan sonra "kendi şablonum var" derse:
 
-1. Dosya klasör dışındaysa kurallardaki "Klasör dışındaki dosya" adımı; yolunu al.
-2. Write ile `.divit/gecici/bos-sunum-YYYY-AA-GG.md` yaz, içi tek satır: `<!-- şablon kopyası -->`.
-3. Şablonun kopyası (pandoc boş metinle şablonu aynen taşır):
-   - Mac: `~/.divit/araclar/pandoc ".divit/gecici/bos-sunum-YYYY-AA-GG.md" --reference-doc "<şablon yolu>" -o ".divit/profil/sunum-sablonu.pptx"`
-   - Windows: `& "<pandoc>" ".divit/gecici/bos-sunum-YYYY-AA-GG.md" --reference-doc "<şablon yolu>" -o ".divit/profil/sunum-sablonu.pptx"`
-   Önceki şablon varsa önce Glob'la bak; üstüne yazmadan önce "Eski şablonun yerine
-   bu geçsin mi?" diye sor.
-4. "Şablonunuzu kaydettim; bundan sonraki sunumlar onunla çıkar." Hazır sunum
-   varsa yeniden üretmeyi öner (yeni adla, `-s2`).
+`${CLAUDE_PLUGIN_ROOT}/skills/sunum/sablon.md` dosyasını Read ile oku ve oradaki
+adımlarla kaydet. Şablonu `--reference-doc` ile doğrudan kopyalama: Türkçe
+PowerPoint'te kaydedilmiş şablonun düzenleri kaybolur.
 
-Şablonla sunum düz ya da tuhaf çıkarsa (başlıklar yerinde değil): şablonun
-yerleşim adları farklı olabilir. Şablonsuz üret, kullanıcıya "Şablonunuzun
-yerleşimini tanıyamadım; sade hâlini hazırladım, renkleri PowerPoint'te
-Tasarım sekmesinden verebilirsiniz" de; `.divit/sorunlar.md`'ye not düş.
+Sunum üretirken pandoc `Couldn't find layout` uyarısı verirse ya da şablonla
+sunum sade çıkarsa (başlıklar yerinde değil): `sablon.md`'deki "Eski şablon"
+bölümü.
 
 ## Gelen sunumu okumak
 
@@ -114,5 +122,7 @@ Kullanıcıya iki dosyanın tam yolu, her biri kendi satırında, ters tırnakta
 `.pptx`, sonra sunum metni `.md` ("değişiklik isterseniz buradan yeniden üretirim").
 Tek cümle: "Divit PowerPoint dosyası yapar ama süslemez; renk ve düzen şablonunuzdan gelir."
 Şablon yoksa bir kez: "Kurumunuzun ya da kendi şablonunuz varsa verin, sonrakiler onunla çıksın."
+Notlarda işaret varsa liste: "Şu slaytlarda doğrulanması gereken bilgi var
+(konuşmacı notunda yazıyor): <slayt başlığı> — <ne>". Sunumdan önce bakmasını iste.
 
 Günlüğe: `YYYY-AA-GG SS:DD · sunum · <dosya> · <kaç slayt, şablonlu/şablonsuz>`.
