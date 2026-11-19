@@ -9,12 +9,14 @@ description: Bir metinden, bölümden ya da notlardan PowerPoint sunumu (.pptx) 
 
 Tür satırını `.divit/profil/kimlik.md`'den Read ile oku; hitap ve kelimeler rol
 dosyasına göre (yazara akademik kelime yok). Sunum pandoc ile yapılır; ek
-program kurulmaz.
+program kurulmaz. **Akademisyen** yeni bir sunum isterse önce
+`divit-akademik:akademik-sunum`'u yükle. Oradan buraya gönderildiysen (şablon ya da
+motor yok; plan onaylı) geri gönderme: planı 3. adımdaki metne çevir, 4. adımla üret.
 
 ## Yasaklar
 
-1. **Python, Node ya da başka program isteyen yerleşik PowerPoint becerisini
-   kullanma**, bir şey kurma. Bu skill yeter.
+1. **Yerleşik PowerPoint becerisini (pptx) ve elle Python/Node kodunu
+   kullanma**, bir şey kurma. Bu skill ya da `akademik-sunum` yeter.
 2. **İçerik uydurma.** Slayttaki her madde, sayı ve alıntı kullanıcının metninden
    ya da söylediğinden gelir; kaynaktaki sayıyı aynen al. `[DOĞRULA]` yalnız kaynakta olmayan bilgi için; kaynaklar kurallardaki gibi.
    **`[DOĞRULA]` ve benzeri işaretler (`[KAYNAK?]`, `[?]`) slayta yazılmaz**:

@@ -20,8 +20,11 @@ Bu repo bir Claude Code **marketplace**'idir. Hocaların makinesinde
    `./yayinla.sh` üretir (belirleyici zip, doğrulama).
 5. **Hook yok.** Hook komutları Mac'te bash, Windows'ta PowerShell ile
    çalışır; ortak betik yazılamaz. Skill'ler iş için önce Read, Write,
-   Edit, Glob, Grep araçlarını kullanır; kabuk yalnızca pandoc, pdfcpu ve dosya
-   açmak için, iki sistemin komutu yan yana yazılarak.
+   Edit, Glob, Grep araçlarını kullanır; kabuk yalnızca pandoc, pdfcpu, dosya
+   açmak ve akademik sunum çizicisi için, iki sistemin komutu yan yana yazılarak.
+   Çizici (`divit-akademik/scripts/akademik-sunum.js`) kurulumun akademisyene
+   indirdiği taşınabilir node ile çalışır; npm yok, kütüphane tek dosyada
+   (`araclar/sunum-kutuphane/yap.sh`). Claude slayt kodu yazmaz, JSON verir.
 6. **Yedek = önceki sürüm kuralı.** Word/PDF yerinde değiştirilmez; metin
    dosyası değiştirilmeden önce `.divit/onceki-surumler/` altına kopyalanır.
 7. **Hoca profili `.divit/profil/` altındadır, `.claude/` altında değil.**

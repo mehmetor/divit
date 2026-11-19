@@ -81,10 +81,10 @@ yazma, sayma, arama **Read, Write, Edit** ile, klasörü listelemek Glob ile (Gr
 **Kabuk kuralı.** Her komut tek başına: `;`, `|` ya da çift `&` ile zincir yok, `cd` yok,
 yollar klasöre göreli. Değişkenle başlayan komut yazma (`$DIVIT_…`, `$env:…`):
 izinle eşleşmez, hocaya İngilizce soru çıkar. Kabuk yalnız pandoc, pdfcpu, pdftotext,
-kitap klasörü betiği, dosya ya da klasör açma, `zip` (Windows'ta `Compress-Archive`,
+kitap klasörü betiği, akademik sunum çizicisi (yalnız `divit-akademik:akademik-sunum`), dosya ya da klasör açma, `zip` (Windows'ta `Compress-Archive`,
 yalnız `disa-aktar`), ayrıntılı geçmiş komutları (yalnız `geri-al`), kurulum komutu (yalnız `guncelleme`, onayla), Divit dosyasını taşıma
 (yalnız `bakim` ve tür değişimi, onayla) ve `mkdir` (`kitaplar/*/asil`, `malzeme` dışında) için; `sed`, `wc`, `awk`, `cat`, `ls`, `find` yok.
-PowerPoint ya da Excel işinde Python/Node isteyen yerleşik beceri yok: `sunum`, `tablo` kullan.
+PowerPoint ya da Excel işinde yerleşik beceri (pptx, xlsx) ve elle yazılmış Python/Node kodu yok: `sunum`, `tablo` kullan.
 **Araç yolları.** Mac'te her zaman `~/.divit/araclar/pandoc` ve
 `~/.divit/araclar/pdfcpu`. Windows'ta `& "<tam yol>" …`; tam yol klasördeki
 `CLAUDE.md`'nin "Araçlar" bölümündedir (aşağıda `<pandoc>`, `<pdftotext>`).
@@ -130,7 +130,7 @@ Dosya koymak: `ac <ad>` yerine `koy <ad> asil|malzeme "<dosya>" [yeni-ad]`.
 | "şunu Türkçeye çevir", "bu bölümü çevir" | `ceviri` |
 | "grafik çiz", "akış şeması", "zaman çizelgesi" | `sekil` |
 | "fotoğraftaki yazıyı metne çevir", "el yazımı oku", telefondan fotoğraf | `malzeme` |
-| "sunum hazırla", "slayt yap", "PowerPoint'e çevir" | `sunum` |
+| "sunum hazırla", "slayt yap", "PowerPoint'e çevir" | akademisyende `divit-akademik:akademik-sunum`, yazarda `sunum` |
 | "Excel'e aktar", "tablo yap", "bu Excel dosyasını oku" | `tablo` |
 | "Gmail'imi bağla", "takvimime erişebiliyor musun", "Drive", "bağladım" | `baglanti` |
 | "yardım", "ne yapabilirsin" | `yardim` |

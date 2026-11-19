@@ -43,6 +43,7 @@ $Repo        = if ($env:DIVIT_REPO) { $env:DIVIT_REPO } else { 'mehmetor/divit' 
 $PandocSurum = '3.11'
 $PdfcpuSurum = '0.15.0'
 $PopplerSurum = '26.09.0-0'
+$NodeSurum   = '22.23.5'                       # LTS; yalniz akademik sunum icin
 $Test        = [bool]$env:DIVIT_TEST
 $Belgeler    = [Environment]::GetFolderPath('MyDocuments')     # OneDrive yönlendirmesini de bilir
 $Ev          = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
@@ -256,6 +257,38 @@ if ((Test-Path $Pdfcpu) -and -not ((& $Pdfcpu fonts list 2>$null | Out-String) -
   if (Test-Path $arial) { & $Pdfcpu fonts install $arial 2>$null | Out-Null }
 }
 
+# Akademik sunum motoru (node): yalniz akademisyende. Divit'in sunum cizicisi
+# (divit-akademik\scripts\akademik-sunum.js) bununla calisir; npm gerekmez.
+# Zip'ten yalniz node.exe alinir, ozeti nodejs.org'un listesiyle denetlenir.
+$Node = 'yok'
+if ($Tur -eq 'akademisyen') {
+  $nodeYol = Join-Path $Araclar 'node.exe'
+  if ((Test-Path $nodeYol) -and ((& $nodeYol --version 2>$null) -eq "v$NodeSurum")) { Bilgi "Sunum motoru kurulu."; $Node = $nodeYol }
+  else {
+    $npaket = "node-v$NodeSurum-win-x64"
+    $nurl = "https://nodejs.org/dist/v$NodeSurum"
+    $nzip = Join-Path $Gecici "$npaket.zip"
+    $nozet = Join-Path $Gecici 'node-ozet.txt'
+    if ((Indir "$nurl/$npaket.zip" $nzip) -and (Indir "$nurl/SHASUMS256.txt" $nozet)) {
+      $beklenen = (Get-Content $nozet | Where-Object { $_ -match "\s$([regex]::Escape("$npaket.zip"))$" } | Select-Object -First 1) -replace '\s.*$', ''
+      $gelen = (Get-FileHash -Algorithm SHA256 $nzip).Hash.ToLower()
+      if ($beklenen -and ($beklenen -eq $gelen)) {
+        try {
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $arsiv = [IO.Compression.ZipFile]::OpenRead($nzip)
+          $giris = $arsiv.Entries | Where-Object { $_.FullName -eq "$npaket/node.exe" } | Select-Object -First 1
+          New-Item -ItemType Directory -Force -Path $Araclar | Out-Null
+          [IO.Compression.ZipFileExtensions]::ExtractToFile($giris, $nodeYol, $true)
+          $arsiv.Dispose()
+          Unblock-File $nodeYol -ErrorAction SilentlyContinue
+        } catch { if ($arsiv) { $arsiv.Dispose() } }
+        if ((Test-Path $nodeYol) -and ((& $nodeYol --version 2>$null) -eq "v$NodeSurum")) { Bilgi "Sunum motoru kuruldu."; $Node = $nodeYol }
+        else { Uyari "Sunum motoru calismadi. Akademik sunumlar sade bicimde hazirlanir." }
+      } else { Uyari "Sunum motoru dogrulanamadi. Akademik sunumlar sade bicimde hazirlanir." }
+    } else { Uyari "Sunum motoru indirilemedi. Akademik sunumlar sade bicimde hazirlanir." }
+  }
+}
+
 # ---------------------------------------------------------------- 4
 Adim "4/6 Divit klasoru"
 $repoZip = Join-Path $Gecici 'repo.zip'
@@ -343,7 +376,7 @@ function KilavuzYaz {
 function ClaudeMdYaz {
   $pt = if (Test-Path $Pdftotext) { $Pdftotext } else { 'yok' }
   $m = [IO.File]::ReadAllText((Join-Path $S 'CLAUDE.md'))
-  YerlestirMetin 'CLAUDE.md' $m.Replace('__PANDOC__', $Pandoc).Replace('__PDFCPU__', $Pdfcpu).Replace('__PDFTOTEXT__', $pt).Replace('__GUNCELLE__', $Guncelleyici)
+  YerlestirMetin 'CLAUDE.md' $m.Replace('__PANDOC__', $Pandoc).Replace('__PDFCPU__', $Pdfcpu).Replace('__PDFTOTEXT__', $pt).Replace('__NODE__', $Node).Replace('__GUNCELLE__', $Guncelleyici)
 }
 
 if (Test-Path $Hedef) {
@@ -399,7 +432,7 @@ YazUtf8 $KanalDosyasi "$Dal`n"
 # Ayarlar Divit'e aittir, her kurulumda yenilenir. Kullanıcının "bir daha sorma"
 # izinleri settings.local.json'da durur; orada yalnız iki eklenti anahtarı değişir.
 $pandocYolu = $Pandoc -replace '\\', '/'
-$ayar = [IO.File]::ReadAllText((Join-Path $S '.claude\settings.json')).Replace('__PANDOC__', $pandocYolu).Replace('__PDFCPU__', ($Pdfcpu -replace '\\', '/')).Replace('__PDFTOTEXT__', ($Pdftotext -replace '\\', '/'))
+$ayar = [IO.File]::ReadAllText((Join-Path $S '.claude\settings.json')).Replace('__PANDOC__', $pandocYolu).Replace('__PDFCPU__', ($Pdfcpu -replace '\\', '/')).Replace('__PDFTOTEXT__', ($Pdftotext -replace '\\', '/')).Replace('__NODE__', ($Node -replace '\\', '/'))
 # Güncelleyici kuralı mutlak yolla (JSON kaçışlı); şablondaki Mac kuralının yerine.
 # "*\.divit\guncelle.ps1" gibi bir kural klasörün içine yazılabilen bir betiği de geçirirdi.
 $guncelleKurali = 'PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File "' + $Guncelleyici + '" *)'

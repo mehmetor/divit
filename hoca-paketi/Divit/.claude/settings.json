@@ -13,7 +13,8 @@
   "env": {
     "DIVIT_PANDOC": "__PANDOC__",
     "DIVIT_PDFCPU": "__PDFCPU__",
-    "DIVIT_PDFTOTEXT": "__PDFTOTEXT__"
+    "DIVIT_PDFTOTEXT": "__PDFTOTEXT__",
+    "DIVIT_NODE": "__NODE__"
   },
   "permissions": {
     "defaultMode": "acceptEdits",
@@ -33,6 +34,8 @@
       "Bash(*pdfcpu*)",
       "PowerShell(*pdfcpu*)",
       "PowerShell(*pdftotext*)",
+      "Bash(*/.divit/araclar/node *akademik-sunum.js*)",
+      "PowerShell(*\\.divit\\araclar\\node.exe*akademik-sunum.js*)",
       "Bash(osascript -l JavaScript *)",
       "Bash(open *)",
       "PowerShell(Invoke-Item *)",
