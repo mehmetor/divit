@@ -10,8 +10,8 @@
       "name": "divit",
       "source": {
         "source": "archive",
-        "url": "https://raw.githubusercontent.com/mehmetor/divit/deneme/dagitim/divit-1ef9d02c6bc0.zip",
-        "sha256": "1ef9d02c6bc0e4e1043299cd8ec64501a88ecf3b314d0c0ab3d06ecdf4ce2831"
+        "url": "https://raw.githubusercontent.com/mehmetor/divit/deneme/dagitim/divit-a914a531f86b.zip",
+        "sha256": "a914a531f86b82396866a5109765006d66d1d63ec191ccec66ca7993db56ee90"
       },
       "description": "Divit — yazı tezgâhı: kitap, yazışma, Word/PDF"
     },
@@ -19,8 +19,8 @@
       "name": "divit-akademik",
       "source": {
         "source": "archive",
-        "url": "https://raw.githubusercontent.com/mehmetor/divit/deneme/dagitim/divit-akademik-4331e9c0be75.zip",
-        "sha256": "4331e9c0be751f20d8e5ac2725f356fbf68646986ac77e4685442f2809ceb2c5"
+        "url": "https://raw.githubusercontent.com/mehmetor/divit/deneme/dagitim/divit-akademik-88f0358fa923.zip",
+        "sha256": "88f0358fa9232b82c89871076551432ec708e568dd876bcd4b1ceb26de277929"
       },
       "description": "Divit akademik işler: tez değerlendirme, sınav, yayın öncesi okuma, kaynak doğrulama"
     }

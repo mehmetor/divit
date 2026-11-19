@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.10.3](https://github.com/mehmetor/divit/compare/v1.10.2...v1.10.3) (2026-10-31)
+
+
+### Düzeltme
+
+* Windows'ta eski klasörün güncelleme satırı Run ile çalışmıyordu ([0fd85e2](https://github.com/mehmetor/divit/commit/0fd85e2f17e2e83209d2e1cc578ae92c3068bc89))
+
+## [1.10.2](https://github.com/mehmetor/divit/compare/v1.10.1...v1.10.2) (2026-10-31)
+
+
+### Düzeltme
+
+* Windows'ta eski Word dosyası açılmıyordu ([3f1e13b](https://github.com/mehmetor/divit/commit/3f1e13b1a39319edf440e10a4f3af3b81406c6aa))
+
+## [1.10.1](https://github.com/mehmetor/divit/compare/v1.10.0...v1.10.1) (2026-10-31)
+
+
+### Belgeler
+
+* web sitesi ve kılavuz 1.9.0'a göre eşitlendi; "ses" yerine "üslup". ([2a5bad6](https://github.com/mehmetor/divit/commit/2a5bad6d31902a7ddd544cf591d1cc884f636dfe))
+
+## [1.10.0](https://github.com/mehmetor/divit/compare/v1.9.0...v1.10.0) (2026-10-31)
+
+
+### Yeni
+
+* eski Excel (.xls) ve PowerPoint (.ppt) dosyalarını okuma ([89dc348](https://github.com/mehmetor/divit/commit/89dc3485368c90a2eca881d384b299dffb9485b4))
+* eski Word (.doc) dosyalarını okuma ([803fee0](https://github.com/mehmetor/divit/commit/803fee0503437f39f4dc5de8ac13f192a131c656))
+
 ## [1.9.0](https://github.com/mehmetor/divit/compare/v1.8.0...v1.9.0) (2026-10-09)
 
 

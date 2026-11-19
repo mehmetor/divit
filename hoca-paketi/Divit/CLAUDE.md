@@ -56,4 +56,5 @@ içinde, değişkensiz yaz (Mac: `"<yol>" …`, Windows: `& "<yol>" …`).
 - Word/PDF çevirici: `__PANDOC__`
 - PDF aracı: `__PDFCPU__`
 - PDF metin (Windows): `__PDFTOTEXT__`
+- Sunum motoru (akademik sunum): `__NODE__`
 - Güncelleyici: `__GUNCELLE__`

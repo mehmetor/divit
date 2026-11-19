@@ -382,6 +382,34 @@ boşluklu ve Türkçe harfli bir klasörü `DIVIT_HEDEF` ile güncelledi,
 Belgeler'deki öbür klasöre dokunmadı. Claude uygulamasının içindeki
 güncelleme denenmedi; asıl denenecek o.
 
+**Akademik sunum (DVT-79).** Bu sürüm `kurulum gerekir` der. Akademisyen
+klasöründe "güncelle" deyin ve kurulumda **Sunum motoru kuruldu** satırını
+görün. Sonra:
+
+```bash
+~/.divit/araclar/node --version
+grep -F 'Sunum motoru' ~/Documents/Divit*/CLAUDE.md
+grep -F 'akademik-sunum.js' ~/Documents/Divit/.claude/settings.json
+```
+
+**Beklenen:** `v22.23.5`; Divit'te node yolu, Divit-Yazar'da `yok`;
+settings.json'da `Bash(*/.divit/araclar/node *akademik-sunum.js*)`.
+Akademisyen klasöründe bir bildiri metniyle "15 dakikalık kongre sunumu
+hazırla" deyin:
+
+- Divit önce süre, dinleyici ve dil sorar; dosya yazmadan slayt planı
+  ve "yalnız başlıklar" listesi gösterir.
+- Onaydan sonra **izin sorusu çıkmadan** `cikti/<ad>-sunum-<tarih>.pptx` açılır.
+- PowerPoint'te: açılışta "onarılsın mı" sorusu yok; grafiğe sağ tıklayınca
+  "Verileri Düzenle" çalışıyor; SVG şekil görünüyor; yazı taşmıyor;
+  bilimsel ad eğik; Sonuç son ana slayt.
+- "3. slaytın başlığını değiştir" deyin: açık dosya değişmez, `-s2` gelir.
+- "Kurumun şablonuyla yap" deyin: Divit eski (pandoc) yola geçer.
+
+Windows'ta aynısı: `kur.ps1` `node.exe`'yi `%USERPROFILE%\.divit\araclar\`
+altına koymalı; çizici PowerShell'de izin sorusu çıkarmadan çalışmalı.
+Örnek çıktı: `hocalar/ornek-akademik-sunum.pptx` (git dışı).
+
 **7.4 Onay.** Mehmet sürümü beğenirse release-please PR'ı birleştirilir,
 CI main'e yayınlar. Mehmet'in Mac'i zaten bu sürümdedir; bir sonraki
 aday yine 7.1'den gelir. Beğenmezse düzeltme develop'a gider, 7.1

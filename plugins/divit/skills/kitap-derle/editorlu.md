@@ -31,7 +31,7 @@ konur. Dosya adından yazar belli değilse her dosya için sor.
 
 Durum: `geldi` · `okundu` · `düzeltme istendi` · `düzeltilmiş hâli geldi` · `tamam`.
 Bir bölümün düzeltilmiş hâli gelince eskisi silinmez; yeni dosya
-`-2` ekiyle konur, satırdaki dosya adı güncellenir.
+`-s2` ekiyle (sonra `-s3`) konur, satırdaki dosya adı güncellenir.
 
 ## Adımların farkı (yedi adım aynı sırayla)
 

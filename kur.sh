@@ -39,6 +39,7 @@ set -uo pipefail
 REPO="${DIVIT_REPO:-mehmetor/divit}"
 PANDOC_SURUM="3.11"
 PDFCPU_SURUM="0.15.0"
+NODE_SURUM="22.23.5"   # LTS; macOS 11 ve üstü. Yalnız akademik sunum için.
 TEST="${DIVIT_TEST:-}"
 # Klasör verilmediyse ve komut bir Divit klasörünün içinden çalıştıysa o
 # klasör hedeftir: eski bir "güncelle" DIVIT_HEDEF vermese de doğru klasör
@@ -207,6 +208,35 @@ if [ -x "$PDFCPU" ] && ! "$PDFCPU" fonts list 2>/dev/null | grep -q ArialMT; the
   done
 fi
 
+# Akademik sunum motoru (node): yalnız akademisyende. Divit'in sunum çizicisi
+# (divit-akademik/scripts/akademik-sunum.js) bununla çalışır; npm gerekmez.
+# Paketten yalnız bin/node alınır, özeti nodejs.org'un listesiyle denetlenir.
+NODE="yok"
+if [ "$TUR" = "akademisyen" ]; then
+  NODE_YOL="$ARACLAR/node"
+  if [ -x "$NODE_YOL" ] && [ "$("$NODE_YOL" --version 2>/dev/null)" = "v$NODE_SURUM" ]; then
+    bilgi "Sunum motoru kurulu."; NODE="$NODE_YOL"
+  else
+    [ "$(uname -m)" = "arm64" ] && NMIMARI="arm64" || NMIMARI="x64"
+    NPAKET="node-v$NODE_SURUM-darwin-$NMIMARI"
+    NURL="https://nodejs.org/dist/v$NODE_SURUM"
+    if curl -fsSL -o "$GECICI/$NPAKET.tar.xz" "$NURL/$NPAKET.tar.xz" && curl -fsSL -o "$GECICI/node-ozet.txt" "$NURL/SHASUMS256.txt"; then
+      BEKLENEN="$(awk -v a="$NPAKET.tar.xz" '$2==a{print $1}' "$GECICI/node-ozet.txt")"
+      GELEN="$(shasum -a 256 "$GECICI/$NPAKET.tar.xz" | cut -c1-64)"
+      if [ -n "$BEKLENEN" ] && [ "$BEKLENEN" = "$GELEN" ] && tar -xf "$GECICI/$NPAKET.tar.xz" -C "$GECICI" "$NPAKET/bin/node"; then
+        mkdir -p "$ARACLAR" && cp "$GECICI/$NPAKET/bin/node" "$NODE_YOL" && chmod +x "$NODE_YOL"
+        xattr -d com.apple.quarantine "$NODE_YOL" 2>/dev/null
+        if [ "$("$NODE_YOL" --version 2>/dev/null)" = "v$NODE_SURUM" ]; then bilgi "Sunum motoru kuruldu."; NODE="$NODE_YOL"
+        else uyari "Sunum motoru çalışmadı. Akademik sunumlar sade biçimde hazırlanır."; fi
+      else
+        uyari "Sunum motoru doğrulanamadı. Akademik sunumlar sade biçimde hazırlanır."
+      fi
+    else
+      uyari "Sunum motoru indirilemedi. Akademik sunumlar sade biçimde hazırlanır."
+    fi
+  fi
+fi
+
 # ---------------------------------------------------------------- 4
 adim "4/6 Divit klasörü"
 if [ -n "${DIVIT_KAYNAK_ZIP:-}" ]; then
@@ -269,7 +299,7 @@ kilavuz_yaz() {
 }
 # Klasörün CLAUDE.md'si: araç yolları kurulumda yazılır.
 claude_md_yaz() {
-  sed -e "s|__PANDOC__|$PANDOC|" -e "s|__PDFCPU__|$PDFCPU|" -e "s|__PDFTOTEXT__|yok|" -e "s|__GUNCELLE__|$GUNCELLEYICI|" "$SABLON/CLAUDE.md" > "$GECICI/CLAUDE.md"
+  sed -e "s|__PANDOC__|$PANDOC|" -e "s|__PDFCPU__|$PDFCPU|" -e "s|__PDFTOTEXT__|yok|" -e "s|__NODE__|$NODE|" -e "s|__GUNCELLE__|$GUNCELLEYICI|" "$SABLON/CLAUDE.md" > "$GECICI/CLAUDE.md"
   yerlestir "CLAUDE.md" "$GECICI/CLAUDE.md"
 }
 
@@ -316,7 +346,7 @@ printf '%s\n' "$DAL" > "$KANAL_DOSYASI"
 # Pazar yeri adresi kanala göre (klasör açılınca uygulama da aynı kanaldan alır).
 # Güncelleyici kuralı mutlak yolla ve tırnaksız: "*/.divit/guncelle.sh" gibi
 # bir kural klasörün içine yazılabilen bir betiği de geçirirdi.
-sed -e "s|__PANDOC__|$PANDOC|" -e "s|__PDFCPU__|$PDFCPU|" -e "s|__PDFTOTEXT__||" -e "s|__GUNCELLE__|$GUNCELLEYICI|" \
+sed -e "s|__PANDOC__|$PANDOC|" -e "s|__PDFCPU__|$PDFCPU|" -e "s|__PDFTOTEXT__||" -e "s|__NODE__|$NODE|" -e "s|__GUNCELLE__|$GUNCELLEYICI|" \
   -e "s|https://raw.githubusercontent.com/[^\"]*/\.claude-plugin/marketplace\.json|$PAZAR_URL|" \
   "$SABLON/.claude/settings.json" > "$GECICI/settings.json"
 yerlestir ".claude/settings.json" "$GECICI/settings.json"

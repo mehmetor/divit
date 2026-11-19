@@ -37,7 +37,7 @@ rol dosyasına göre: yazara "kitabınız", "okur", "yayınevi"; akademik kelime
 4. **Üslup.** `.divit/profil/uslup.md`'yi Read ile oku. Yoksa ya da "Henüz
    doldurulmadı" diyorsa Grep ile `.divit/profil/` içinde "üslup" ya da
    "Nasıl yazar" ara. Hiçbiri yoksa sade, akıcı Türkçe; işin sonunda bir kez
-   "Kendi yazdığınız bir metni verirseniz çeviriyi sizin sesinize yaklaştırırım" de.
+   "Kendi yazdığınız bir metni verirseniz çeviriyi sizin üslubunuza yaklaştırırım" de.
 5. **Terimler.** `.divit/profil/terimler.md`'yi Read ile oku (yoksa işin
    sonunda açılır). Oradaki karşılıklar **bağlayıcıdır**; kendi tercihin başka
    olsa da onları kullan.
@@ -60,7 +60,7 @@ rol dosyasına göre: yazara "kitabınız", "okur", "yayınevi"; akademik kelime
 
 Yer: metin bir kitaba aitse `kitaplar/<kitap-adi>/ceviri/<ad>-ceviri-<YYYY-AA-GG>.md`;
 değilse `yazilar/<ad>-ceviri-<YYYY-AA-GG>.md`. Aynı adlı dosya varsa sonuna
-`-2` ekle; var olanın üstüne yazma. Kitap klasörü yoksa önce `kurallar`'daki
+`-s2` ekle (sonra `-s3`); var olanın üstüne yazma. Kitap klasörü yoksa önce `kurallar`'daki
 betikle `ac <kitap-adi>`. Biçim:
 
 ```

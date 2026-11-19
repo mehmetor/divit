@@ -7,7 +7,7 @@ hiçbir terimi söyleme; ona yalnız "takvim dosyası" de.
 
 `cikti/takvim/<YYYY-AA-GG>-<kisa-ad>.ics` — tarih ilk etkinliğin tarihi, ad
 küçük harf, Türkçe karaktersiz, tireli (ör. `cikti/takvim/2026-10-15-rapor-teslimi.ics`).
-Aynı adlı dosya varsa sonuna `-2` ekle; üzerine yazma. Write ile yaz
+Aynı adlı dosya varsa sonuna `-s2` ekle (sonra `-s3`); üzerine yazma. Write ile yaz
 (klasör yoksa Write açar).
 
 ## Şablon

@@ -17,7 +17,7 @@ kelimeler söyleme; "Overleaf dosyası" de.
 - Hocanın taslağına dokunma; değişiklik gerekiyorsa `.divit/gecici/`
   altındaki kopyada yap.
 - Zip'i ya da paketi var olan bir dosyanın üstüne yazma; ad çakışırsa
-  sonuna `-2` ekle.
+  sonuna `-s2` ekle (sonra `-s3`).
 - "Tek tıkla Overleaf'te aç" vaat etme: bu bilgisayardaki dosyayla olmuyor.
 
 ## Akış

@@ -20,6 +20,7 @@ Kullanıcı bir öğretim üyesi. Teknik değil. "Terminal", "komut", "git",
 | "bölüm yazalım", "bu argüman tutuyor mu" | `divit-akademik:bolum-yaz` |
 | "sınav sorusu hazırla", "vize/final soruları", "cevap anahtarı" | `divit-akademik:sinav` |
 | "dönem takvimim", "ders programım", "akademik takvimi ekle" | `divit-akademik:ders-takvimi` |
+| "sunum hazırla", "slayt yap", "kongre sunumu", "seminer", "tez savunması", "ders sunumu" | `divit-akademik:akademik-sunum` (şablon isterse oradan `sunum`'a geçer) |
 
 Atıf içeren bir metin dışa aktarılmadan önce **her zaman** `divit-akademik:kaynak-dogrula`.
 
