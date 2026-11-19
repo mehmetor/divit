@@ -10,8 +10,8 @@
       "name": "divit",
       "source": {
         "source": "archive",
-        "url": "https://raw.githubusercontent.com/mehmetor/divit/main/dagitim/divit-bda6780ba023.zip",
-        "sha256": "bda6780ba0237ac4d8dc0eeab2ea9acbc35190fb2d792e6e1504c0ee0e84a30b"
+        "url": "https://raw.githubusercontent.com/mehmetor/divit/main/dagitim/divit-f7fdac5733c4.zip",
+        "sha256": "f7fdac5733c45cb26828b33e702ad5cc183c941b75edfe2b82a68b6a56411508"
       },
       "description": "Divit — yazı tezgâhı: kitap, yazışma, Word/PDF"
     },

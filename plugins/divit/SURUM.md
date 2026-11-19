@@ -16,6 +16,21 @@ araçlar değiştiğinde).
 - Herkes: Sunumda iki resmi yan yana koyduğunuzda ikisi de görünür; resimler artık üst üste binmez, başlıksız slayta da düşmez.
 - Herkes: Hazırladığım PowerPoint dosyasını PowerPoint'in beklediği biçime getirdim. Resimli slaytlarda çalışırken dosyanın kapanmasına yol açabilecek bir kusur giderildi; bazı şablonlarda açılışta çıkan "onarılsın mı" sorusu da artık gelmez. Sunumu OneDrive dışındaki bir klasörde tutmanızı ve sık sık kaydetmenizi de öneririm.
 - Herkes: Doğrulanması gereken bilgiye koyduğum işaret artık slaytta görünmez; konuşmacı notuna yazılır, sunum bitince hangi slaytlarda olduğunu size ayrıca söylerim.
+- Herkes: İnternette bir şey ararken ya da indirirken (ör. sunum için fotoğraf) adınızı, e-posta adresinizi ya da kurum bilginizi hiçbir siteye göndermem; bir site iletişim bilgisi isterse genel bir ad kullanırım ya da size sorarım.
+
+## 1.10.3 · 2026-10-31
+- Herkes (Windows): Eski bir Divit klasöründe "güncelle" dediğinizde size verdiğim satır bazı bilgisayarlarda **Run** düğmesiyle çalışmıyordu; artık doğrudan çalışan satırı veririm.
+
+## 1.10.2 · 2026-10-31
+- Herkes (Windows): Eski Word dosyalarını (.doc) okuma artık çalışıyor; önceki sürümde Word dosyayı açamıyordu. Eski Excel ve PowerPoint dosyaları da aynı yolla daha sağlam açılır, iş bitince arka planda açık program kalmaz.
+
+## 1.10.1 · 2026-10-31 · kurulum gerekir
+- Kitap yazarı: Divit yazınızın kendine özgü tarzından "sesiniz" diye değil, "üslubunuz" diye söz eder; kılavuzda da böyle.
+- Herkes: Kılavuzda ses kaydını yazıya dökme işi de anlatılıyor: "ses kaydını yazıya dök" yazın, kaydı yazıya dökmenin yolunu adım adım anlatırım.
+- Herkes: Kılavuzdaki komut listesinde her işin ne yaptığı daha ayrıntılı yazıyor (atıf kontrolü, sınav, çeviri, ders takvimi, fotoğraftan metin).
+
+## 1.10.0 · 2026-10-31 · kurulum gerekir
+- Herkes: Word, Excel ve PowerPoint'in eski biçimindeki dosyaları (.doc, .xls, .ppt) artık okuyabilirim. Bunun için bilgisayarınızdaki programı (Windows'ta Word, Excel, PowerPoint; Mac'te Keynote, Numbers) arka planda kısa bir süre açıp dosyanın bir kopyasını çeviririm; ilk seferde izninizi sorarım, "bundan sonra hiç sormadan çevir" derseniz bir daha sormam. Mac'te eski Word dosyaları hiçbir program açılmadan, sormadan okunur. Asıl dosyanıza dokunmam.
 
 ## 1.9.0 · 2026-10-09 · kurulum gerekir
 - Herkes: Aynı gün aynı konuda ikinci bir taslak (dilekçe, mektup) istediğinizde eskisinin üstüne yazmam; yenisi yanına gelir, sizin düzelttiğiniz hâl durur. "Şunu düzelt" derseniz yine aynı dosyada çalışırım.

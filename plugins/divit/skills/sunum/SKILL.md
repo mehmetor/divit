@@ -27,6 +27,8 @@ motor yok; plan onaylı) geri gönderme: planı 3. adımdaki metne çevir, 4. ad
 4. Kullanıcının `.pptx` dosyasını yerinde değiştirme; her sonuç `cikti/` altında yeni dosya.
 5. `gelen/`, `asil/`, `malzeme/` içine yazma. Başkasını değerlendirmek için gelen
    dosyayı (hakemlik, jüri) okuma.
+6. Fotoğraf ya da görsel arayıp indirirken hocanın adını, e-postasını, kurumunu web isteğine (adres, başlık,
+   User-Agent) koyma; kurallardaki kişisel bilgi kuralı.
 
 ## Adlar ve yer
 
@@ -119,7 +121,7 @@ Kullanıcı bir `.pptx` verip "oku", "özetle", "bundan metin çıkar" derse:
 - Windows: `& "<pandoc>" "<dosya>.pptx" -t gfm -o ".divit/gecici/<ad>-YYYY-AA-GG.md"`
 
 Sonra Read ile oku. Resimlerdeki yazı gelmez; gerekirse söyle. Eski `.ppt`
-okunmaz: "PowerPoint'te açıp Farklı Kaydet → .pptx yapar mısınız?"
+önce `kurallar` → `eski-dosya.md` ile `.pptx` kopyasına çevrilir (onay orada).
 
 ## Değişiklik
 
