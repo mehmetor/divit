@@ -16,7 +16,7 @@
 #   v    divit pazar yeri başka adreste → "Kurulum bitti" yok, çözüm var, çıkış ≠ 0
 #   vi   son mesajdaki klasör yeri
 #   vii  tek kılavuz, kart yok, data-rol türe göre
-#   viii settings.json izinleri, CLAUDE.md "Araçlar"
+#   viii settings.json izinleri, CLAUDE.md "Araçlar", sunum motoru (node)
 #   ix   kanal: .divit/kanal.txt, DIVIT_DAL'sız yeniden kurulum aynı kanalda
 #   x    DIVIT_TEST=1'de "claude update" ve resmî kurulum çağrılmaz
 #   xi   yedek: ilk kurulumda yok, değişmeyen dosya yedeklenmez, elle
@@ -207,6 +207,8 @@ sys.exit(0 if {"PowerShell(*eski-cevir.ps1*)","Bash(textutil -convert docx *)","
 olc viii2 "CLAUDE.md 'Araçlar' dolu (pandoc, pdfcpu tam yol; pdftotext 'yok'; yer tutucu yok)" \
   bash -c 'grep -qF "Word/PDF çevirici: \`$2/.divit/araclar/pandoc\`" "$1" && grep -qF "PDF aracı: \`$2/.divit/araclar/pdfcpu\`" "$1" && grep -qF "PDF metin (Windows): \`yok\`" "$1" && ! grep -q "__[A-Z]*__" "$1"' _ "$Y/CLAUDE.md" "$EV"
 olc viii3 "CLAUDE.md çekirdek kuralı: klasör açma ve kopyalama yalnız kitap-klasoru betiğiyle" grep -q 'yalnız kitap-klasoru betiğiyle' "$A/CLAUDE.md"
+olc viii6 "sunum motoru: akademisyende node yolu ve çalışıyor, yazarda 'yok'; izin kuralı tek betiğe" \
+  bash -c 'grep -qF "Sunum motoru (akademik sunum): \`$3/.divit/araclar/node\`" "$1/CLAUDE.md" && grep -qF "Sunum motoru (akademik sunum): \`yok\`" "$2/CLAUDE.md" && "$3/.divit/araclar/node" --version | grep -q "^v22\." && grep -qF "\"Bash(*/.divit/araclar/node *akademik-sunum.js*)\"" "$1/.claude/settings.json" && ! grep -q "__NODE__" "$1/.claude/settings.json" "$2/.claude/settings.json"' _ "$A" "$Y" "$EV"
 
 # ---------------------------------------------------------------- ix
 bolum "ix) Kanal"

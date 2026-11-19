@@ -70,7 +70,9 @@ const R = {
   cizgi: 'CCCCCC', kutu: 'EBF3FA', isaret: 'FFF2CC', acik: 'C9D8EA', gri: 'A6B4C2',
 };
 const YAZI = S.yazitipi || 'Calibri';
-const DIL = 'tr-TR';
+const INGILIZCE = /^en/i.test(String(S.dil || 'tr'));
+const DIL = INGILIZCE ? 'en-US' : 'tr-TR';
+const SOZ = INGILIZCE ? { kaynaklar: 'References', devam: '(cont.)' } : { kaynaklar: 'Kaynaklar', devam: '(devam)' };
 
 // Yazı genişliği tahmini: ortalama harf genişliği / punto. Türkçe metinde
 // ölçülen: Calibri 0,40 (kalın 0,41), Arial 0,44 (kalın 0,48). Tahmin yaklaşık
@@ -107,14 +109,23 @@ function sigdir(metinler, genislik, yukseklik, enBuyuk, enKucuk, kalin, araPt) {
   }
   return null;
 }
-// *eğik* yazım: bilimsel adlar için. Ölçüde yıldızlar sayılmaz.
-const yalin = m => String(m).replace(/\*/g, '');
+// *eğik* yazım: bilimsel adlar için. Yalnız boşluk (ya da satır başı) ile
+// açılan ve metne yapışık iki yıldız eğiktir; "+0,7*", "p < 0,01**" gibi
+// anlamlılık yıldızları olduğu gibi kalır. Ölçüde eğik işaretleri sayılmaz.
+const EGIK = /(^|[\s(\[«"'“‘])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?=$|[\s.,;:!?)\]»"'”’])/g;
+const yalin = m => String(m).replace(EGIK, '$1$2');
 function parcala(m, ek) {
-  const parcalar = String(m).split(/(\*[^*]+\*)/).filter(x => x !== '');
-  return parcalar.map(x => {
-    const egik = /^\*[^*]+\*$/.test(x);
-    return { text: egik ? x.slice(1, -1) : x.replace(/\*/g, ''), options: { ...(ek || {}), ...(egik ? { italic: true } : {}) } };
-  });
+  const metin = String(m), sonuc = [];
+  let son = 0, e;
+  EGIK.lastIndex = 0;
+  while ((e = EGIK.exec(metin)) !== null) {
+    const bas = e.index + e[1].length;
+    if (bas > son) sonuc.push({ text: metin.slice(son, bas), options: { ...(ek || {}) } });
+    sonuc.push({ text: e[2], options: { ...(ek || {}), italic: true } });
+    son = e.index + e[0].length;
+  }
+  if (son < metin.length || !sonuc.length) sonuc.push({ text: metin.slice(son), options: { ...(ek || {}) } });
+  return sonuc;
 }
 // Madde imi yalnız ilk parçaya yazılır (pptxgenjs imli her parçayı yeni
 // paragraf sayar). Sonraki parçalara yazdığı geçersiz pPr'yi paketDuzelt siler.
@@ -473,11 +484,11 @@ function kaynakca(s, ilkNo) {
     gruplar[gruplar.length - 1].push(k);
     h += kh;
   }
-  const ad = s.baslik || 'Kaynaklar';
+  const ad = s.baslik || SOZ.kaynaklar;
   gruplar.forEach((grup, i) => {
     const sl = pptx.addSlide();
     sayfaNo++;
-    baslikYaz(sl, ilkNo, i === 0 ? ad : ad + ' (devam)');
+    baslikYaz(sl, ilkNo, i === 0 ? ad : ad + ' ' + SOZ.devam);
     sl.addText(grup.flatMap(k => paragraf(k, null, { breakLine: true })), {
       ...kutu, fontFace: YAZI, fontSize: P, color: R.metin, valign: 'top', paraSpaceAfter: 6, margin: 0, lang: DIL,
     });

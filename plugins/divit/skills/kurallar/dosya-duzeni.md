@@ -41,6 +41,7 @@ dosyalar içindir.
 | Kaynak doğrulama raporu | `cikti/kaynak-dogrulama-YYYY-AA-GG.md` |
 | Word, PDF, PowerPoint, Excel çıktısı | `cikti/<ad>-YYYY-AA-GG.<uzantı>`; kullanıcının dosyasından türeyense `cikti/<dosya adı>-divit-YYYY-AA-GG.<uzantı>` (kitapta `<kitap-adi>-divit-…`) |
 | Ara dosya (metne çevrilmiş Word/PDF, deneme) | yalnız `.divit/gecici/<ad>-YYYY-AA-GG.<uzantı>` |
+| Akademik sunumun içerik dosyası (ara dosya değil; sunumu sonra değiştirmek için saklanır, taşınmaz) | `.divit/sunum/<ad>-sunum-YYYY-AA-GG.json` |
 
 - Klasör sırası: iş türü → kişi ya da konu. Dönem için ayrı klasör açılmaz;
   dönem addaki tarihtir, klasörde ad sırası zaman sırasıdır.

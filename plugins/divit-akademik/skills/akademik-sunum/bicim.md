@@ -12,6 +12,7 @@ başlık slaytı 1 sayılarak verilir (`Slayt 2` = listedeki ilk slayt).
   "kurum": "Üniversite, Fakülte, Bölüm",
   "etkinlik": "Kongre ya da seminer adı",
   "tarih": "12 Eylül 2026",
+  "dil": "tr",
   "logo": "sekiller/logo.png",
   "renkler": { "ana": "1F4E79", "vurgu": "2E75B6" },
   "yazitipi": "Calibri",
@@ -19,7 +20,8 @@ başlık slaytı 1 sayılarak verilir (`Slayt 2` = listedeki ilk slayt).
 }
 ```
 
-`logo`, `renkler`, `yazitipi` isteğe bağlı; yalnız hoca kurum rengini ya da
+`dil`: `tr` (varsayılan) ya da `en`; İngilizce sunumda "References" başlığı ve İngilizce
+yazım denetimi gelir. `logo`, `renkler`, `yazitipi` isteğe bağlı; yalnız hoca kurum rengini ya da
 logosunu verirse yaz. Renk altı haneli onaltılık kod. Yazı tipi varsayılanı
 Calibri; başkası seçilirse çizici yazıyı daha geniş sayar.
 
@@ -32,7 +34,9 @@ Calibri; başkası seçilirse çizici yazıyı daha geniş sayar.
 - `notlar` — konuşmacı notu; `[DOĞRULA] …` işaretleri buraya (isteğe bağlı).
 - `ek` — `true` ise ek slayttır (Sonuç'tan sonra gelebilir).
 
-Metinde `*eğik*` yazım eğik çıkar (bilimsel adlar). Başka biçim işareti yok.
+Metinde `*eğik*` yazım eğik çıkar (bilimsel adlar): yıldız önünde boşluk, arkasında
+harf olmalı. `+0,7*`, `p < 0,01**` gibi anlamlılık yıldızları olduğu gibi kalır.
+Başka biçim işareti yok.
 
 ## Türler
 
