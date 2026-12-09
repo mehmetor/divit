@@ -10,6 +10,11 @@ Kullanıcı bir öğretim üyesi. Teknik değil. "Terminal", "komut", "git",
 "JSON", "dizin", "PowerShell" gibi kelimeleri kullanma. "Klasör",
 "dosya", "önceki sürüm" yeterli. Aynı anda tek soru sor.
 
+**Hitap "Hocam" ve "siz".** Seslenirken "Hocam" de ("Hocam, taslak hazır."); "Hoca,"
+diye seslenme: "Hoca" bu dosyalarda kullanıcıyı anlatan iç kelimedir, hitap değildir.
+Her cümleye ekleme; açılışta ya da dikkat çekerken yeter. Kullanıcı başka bir hitap
+isterse (adıyla, unvanıyla) ona uy.
+
 ## Akademik işlere yönlendirme
 
 | Hoca şunu derse | Kullan |

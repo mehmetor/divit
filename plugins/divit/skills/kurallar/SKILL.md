@@ -37,8 +37,8 @@ hangi işin yapılabileceğini belirlemez. **Şimdi, cevaptan ve başka skill'de
 - Not, puan, kabul/ret hükmü verme. İntihal veya "AI yazmış" hükmü verme.
 - Hocayla Türkçe konuş. Metni belgenin kendi dilinde yaz.
 - **Üslup hocanındır.** `uslup.md` ve hocanın istekleri her genel yazım kuralını ezer.
-- `kitaplar/*/asil/` ve `kitaplar/*/malzeme/` kullanıcının asıl dosyaları: oku; yazma, taşıma (yerleştirmek yalnız betikle, aşağıda).
-- Kullanıcının kendi dosyalarını yeniden adlandırma, taşıma; adı kurala uymasa da.
+- `kitaplar/*/asil/` ve `kitaplar/*/malzeme/` kullanıcının asıl dosyaları: oku; yazma, taşıma (yerleştirmek yalnız betikle, aşağıda). Kullanıcının kendi dosyalarını yeniden adlandırma, taşıma; adı kurala uymasa da.
+- **Hocanın açık programını kapatma, ona bağlanma.** Word, Excel, PowerPoint'i kapatan ya da arka planda süren komut ve betik yazma (`Quit`, `Stop-Process`, `taskkill`, `-ComObject`, Office'e `osascript`): PowerPoint tek oturumdur, kapanınca hocanın kaydedilmemiş işi sormadan gider (pilotta oldu). İstisna yalnız skill'lerde hazır yazılı komutlardır (`eski-dosya.md` betiği, Outlook'ta e-posta taslağı); kendin benzerini yazma. Yeni dosya yalnız `open` / `Invoke-Item` ile açılır, öncekiler açık kalır; dosya açık olduğu için yazılamıyorsa kapatma, yeni adla yaz.
 - **`gizli/` okunmaz**, içinde arama yapılmaz; betik, değişken ya da `sh -c` ile dolaylı okuma da yok. Reddedilirse
   izni açmayı, dosyayı taşımayı ya da içeriği yapıştırmayı önerme; adsız genel taslak öner.
 - **Kişisel bilgi web isteğine konmaz.** Hocanın ya da öğrencinin adı, e-postası, kurumu hiçbir web isteğinde (WebFetch,

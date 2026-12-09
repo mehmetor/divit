@@ -16,7 +16,7 @@ motor yok; plan onaylı) geri gönderme: planı 3. adımdaki metne çevir, 4. ad
 ## Yasaklar
 
 1. **Yerleşik PowerPoint becerisini (pptx) ve elle Python/Node kodunu
-   kullanma**, bir şey kurma. Bu skill ya da `akademik-sunum` yeter.
+   kullanma**, bir şey kurma. Bu skill ya da `akademik-sunum` yeter. Slaytın görüntüsüne bakmak için PowerPoint'i açıp PDF'e çeviren betik de yazma (kurallar: açık program; hocanın kaydedilmemiş sunumu kapanır). Taşmayı 2. adımdaki sınırla önle; sığmayacak slaytı ikiye böl.
 2. **İçerik uydurma.** Slayttaki her madde, sayı ve alıntı kullanıcının metninden
    ya da söylediğinden gelir; kaynaktaki sayıyı aynen al. `[DOĞRULA]` yalnız kaynakta olmayan bilgi için; kaynaklar kurallardaki gibi.
    **`[DOĞRULA]` ve benzeri işaretler (`[KAYNAK?]`, `[?]`) slayta yazılmaz**:

@@ -8,6 +8,8 @@ komutunu yeniden çalıştırmayı önerir (klasör ayarları, kılavuz ya da
 araçlar değiştiğinde).
 
 ## Sıradaki · kurulum gerekir
+- Akademisyen: Size artık "Hocam" diye seslenirim; başka bir hitap isterseniz söylemeniz yeter.
+- Açık Word, Excel ve PowerPoint pencerelerinizi artık kapatmam. Yeni hazırladığım dosya öncekilerin yanında açılır; kaydetmediğiniz iş yerinde kalır. Sunumu denetlemek için PowerPoint'i arka planda çalıştırmam.
 - Akademisyen: Kongre, seminer ve savunma sunumları artık yeni bir düzenle hazırlanır. Her slaytın başlığı o slaytın sonucunu söyleyen bir cümledir; araştırma sorusu kendi kutusunda, bulgular düzenlenebilir PowerPoint grafikleriyle, öne çıkan değer işaretli gelir. Sonuç slaytı sonda durur, kaynaklar kendi slaytında toplanır. Yazı slayttan taşmaz; taşacaksa ben kısaltırım ya da slaytı ikiye bölerim. Önce slayt planını gösteririm, onayınızla hazırlarım. Bunun için kurulumun bir kez daha çalışması gerekir; Divit size önerecek.
 - Akademisyen: Açık sunum dosyanızı değiştirmem; her değişiklik yeni adla gelir. Kurumunuzun renklerini ve logosunu verirseniz sunuma onları koyarım; kendi PowerPoint şablonunuzla isterseniz eski yolla hazırlarım.
 - Herkes: Aynı gün aynı adla ikinci bir dosya (takvim, çeviri, Overleaf paketi, kitap bölümü, kaynak denetimi) gerektiğinde ad artık her yerde aynı biçimde sürüm eki alır: `-s2`, `-s3`.
