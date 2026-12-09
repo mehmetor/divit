@@ -7,7 +7,7 @@ Başlığın sonuna ` · kurulum gerekir` eklenirse Divit hocaya kurulum
 komutunu yeniden çalıştırmayı önerir (klasör ayarları, kılavuz ya da
 araçlar değiştiğinde).
 
-## Sıradaki · kurulum gerekir
+## 1.11.0 · 2026-12-09 · kurulum gerekir
 - Akademisyen: Size artık "Hocam" diye seslenirim; başka bir hitap isterseniz söylemeniz yeter.
 - Açık Word, Excel ve PowerPoint pencerelerinizi artık kapatmam. Yeni hazırladığım dosya öncekilerin yanında açılır; kaydetmediğiniz iş yerinde kalır. Sunumu denetlemek için PowerPoint'i arka planda çalıştırmam.
 - Akademisyen: Kongre, seminer ve savunma sunumları artık yeni bir düzenle hazırlanır. Her slaytın başlığı o slaytın sonucunu söyleyen bir cümledir; araştırma sorusu kendi kutusunda, bulgular düzenlenebilir PowerPoint grafikleriyle, öne çıkan değer işaretli gelir. Sonuç slaytı sonda durur, kaynaklar kendi slaytında toplanır. Yazı slayttan taşmaz; taşacaksa ben kısaltırım ya da slaytı ikiye bölerim. Önce slayt planını gösteririm, onayınızla hazırlarım. Bunun için kurulumun bir kez daha çalışması gerekir; Divit size önerecek.
