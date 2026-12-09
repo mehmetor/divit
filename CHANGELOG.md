@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.11.0](https://github.com/mehmetor/divit/compare/v1.10.3...v1.11.0) (2026-12-09)
+
+
+### Yeni
+
+* akademik sunum düzeni ve sunum motoru (DVT-79) ([9eda8ff](https://github.com/mehmetor/divit/commit/9eda8ffe6c2c89c64d1eb80f23130261856651cc))
+
+
+### Düzeltme
+
+* açık programı kapatma yasağı ve akademisyene "Hocam" hitabı (DVT-80) ([00b42ae](https://github.com/mehmetor/divit/commit/00b42ae36de6e82232fb4a98efc99082dbb1e1f9))
+* akademik sunumda anlamlılık yıldızı, İngilizce sunum, sınama (DVT-79) ([52b45ab](https://github.com/mehmetor/divit/commit/52b45ab8c08d0f11c6c54faa57cc57b155530237))
+* kişisel bilgi web isteklerine konmaz ([#38](https://github.com/mehmetor/divit/issues/38)) ([bb4fcef](https://github.com/mehmetor/divit/commit/bb4fcef5315d7d3f180285d9fa816e38d0337821))
+
+
+### Belgeler
+
+* kılavuz ve sitede akademik sunum komutu (DVT-79) ([b8321a5](https://github.com/mehmetor/divit/commit/b8321a5da01786dee999acc80acf9456552746f2))
+
 ## [1.10.3](https://github.com/mehmetor/divit/compare/v1.10.2...v1.10.3) (2026-10-31)
 
 
